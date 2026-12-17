@@ -4150,3 +4150,34 @@ body.has-cursor * {
   .reveal { opacity: 1 !important; transform: none !important; }
   .project-card, .card { transition: none !important; }
 }
+
+/* Final layout: keep the entire profile visible and respect both palettes. */
+.portfolio-sidebar .id-card-wrapper { transform: none; width: 100%; max-width: 360px; }
+.portfolio-sidebar .id-card { background: var(--bg-elevated); border: 1px solid var(--border); box-shadow: var(--shadow); padding: 1.25rem; overflow: hidden; }
+.portfolio-sidebar .id-card::after { opacity: .25; animation: none; }
+.id-card-lanyard-slot, .id-card-hologram, .id-card-shine { display: none; }
+.portfolio-sidebar .id-card-header { letter-spacing: .08em; }
+.id-card-status-badge { position: static; transform: none; max-width: 100%; white-space: normal; text-align: center; margin-top: .7rem; box-shadow: none; line-height: 1.4; }
+.id-card-status-badge .status-dot { flex: 0 0 8px; }
+.id-card-detail-item { overflow-wrap: anywhere; min-width: 0; }
+.id-card-detail-item .icon { flex-shrink: 0; }
+.portfolio-sidebar .external-nav-links { display: none !important; }
+.portfolio-layout-wrapper { max-width: 1440px; }
+.projects-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)) !important; gap: 1.25rem !important; padding: 1rem 0 !important; }
+.project-card .project-links .btn { min-height: 40px; font-weight: 650; }
+.project-card .project-links .btn-secondary { color: var(--text); background: var(--bg-elevated); border: 1px solid var(--border); }
+.project-card .project-links .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+@media (min-width: 1024px) {
+  .portfolio-layout-wrapper { gap: 2rem; align-items: start; }
+  .portfolio-sidebar { width: 260px; }
+  .sidebar-card-container { width: 100%; }
+  .portfolio-main { margin-left: 0; margin-right: 0; }
+  .portfolio-main .project-card h3 { font-size: 1.3rem !important; }
+  .portfolio-main .project-card p { font-size: .98rem !important; line-height: 1.6 !important; }
+}
+@media (max-width: 1023px) {
+  .portfolio-layout-wrapper { padding-inline: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-sidebar .id-card { transform: none !important; }
+}
