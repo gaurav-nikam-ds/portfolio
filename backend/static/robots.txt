@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /api/admin/
+Disallow: /admin
 
-Sitemap: https://gauravnikam.dev/sitemap.xml
+Sitemap: https://gauravnikam.vercel.app/sitemap.xml

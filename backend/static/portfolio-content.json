@@ -1,0 +1,573 @@
+{
+  "revision": "2026-12-17-recruiter-refresh",
+  "profile": {
+    "full_name": "Gaurav Nikam",
+    "job_title": "Data Analyst | BI & MIS Reporting",
+    "tagline": "Turning raw data into",
+    "bio": "MCA graduate with practical internship and project experience in SQL, Python, Power BI, Excel and Tableau. I turn business questions into validated analysis, clear dashboards and actionable recommendations.",
+    "github_url": "https://github.com/gaurav-nikam-ds",
+    "linkedin_url": "https://www.linkedin.com/in/gaurav-nikam-ds",
+    "kaggle_url": "https://www.kaggle.com/gnikam9211",
+    "website_url": "https://gauravnikam.vercel.app",
+    "availability_status": "Open to entry-level Data Analyst, BI & MIS roles · Immediate joiner",
+    "email": "gauravnikam072@gmail.com"
+  },
+  "projects": [
+    {
+      "title": "VELOOP Data Readiness Blueprint",
+      "category": "Product Analytics",
+      "description": "Product analytics and data-readiness blueprint; simulated assignment data. Python/SQL profiling, source coverage, KPI definitions, ERD, data dictionary, QA and handoff.",
+      "impact": "25-section reviewer workspace, 90-field dictionary, 21 deliverables, 11/11 live browser tests.",
+      "status": "Assignment",
+      "technologies": [
+        "Python",
+        "SQL",
+        "Playwright",
+        "Vercel"
+      ],
+      "github_url": "https://github.com/gaurav-nikam-ds/veloop-task01-data-analytics",
+      "demo_url": "https://velop-task01-submission.vercel.app/",
+      "image_url": "",
+      "display_order": 1,
+      "featured": true
+    },
+    {
+      "title": "SuperStore Sales Dashboard & Forecast",
+      "category": "Business Intelligence",
+      "description": "Interactive retail sales, profit, geography and category analysis. Python EDA, DAX measures, Power BI dashboard and ETS 20-day forecast with 95% interval.",
+      "impact": "Tables were loss-making; discounts above 20% eroded margin; Q4 seasonality informs planning.",
+      "status": "Case study",
+      "technologies": [
+        "Power BI",
+        "DAX",
+        "Python",
+        "Pandas"
+      ],
+      "github_url": "https://github.com/gaurav-nikam-ds/SuperStore-PowerBI-Sales-Forecast",
+      "demo_url": "",
+      "image_url": "https://raw.githubusercontent.com/gaurav-nikam-ds/SuperStore-PowerBI-Sales-Forecast/main/screenshots/dashboard_overview.png",
+      "display_order": 2,
+      "featured": true
+    },
+    {
+      "title": "Customer Churn Prediction",
+      "category": "Customer Analytics",
+      "description": "Telecom customer retention dashboard with high/medium/low risk segmentation. Cleaned data; trained Logistic Regression pipeline; built FastAPI and Streamlit risk dashboards.",
+      "impact": "1,769/7,043 (25.1%) high-risk; test accuracy 81%, ROC-AUC 0.84; month-to-month churn nearly 3×.",
+      "status": "Case study",
+      "technologies": [
+        "Python",
+        "Scikit-learn",
+        "FastAPI",
+        "Streamlit"
+      ],
+      "github_url": "https://github.com/gaurav-nikam-ds/customer-churn-prediction",
+      "demo_url": "https://customer-churn-prediction-7dmchid9v9vkkyigyn3ivc.streamlit.app/",
+      "image_url": "https://raw.githubusercontent.com/gaurav-nikam-ds/customer-churn-prediction/main/screenshots/02_summary.png",
+      "display_order": 3,
+      "featured": true
+    },
+    {
+      "title": "SQL Practice & E-commerce Analysis",
+      "category": "SQL & Reporting",
+      "description": "Seven SQL scripts and documented business questions using three relational tables. Built schema and queries: joins, aggregations, CASE, COALESCE, subqueries and windows.",
+      "impact": "Analysed revenue/AOV, repeat customers, payment methods, returns and cancellation rates.",
+      "status": "Case study",
+      "technologies": [
+        "PostgreSQL",
+        "SQL",
+        "pgAdmin"
+      ],
+      "github_url": "https://github.com/gaurav-nikam-ds/sql-practice",
+      "demo_url": "",
+      "image_url": "",
+      "display_order": 4,
+      "featured": true
+    },
+    {
+      "title": "Restaurant Market Analysis",
+      "category": "Data Analysis",
+      "description": "Eight task-based analyses on 9,551 restaurants, 21 columns; Level 1 and 2 notebooks. Pandas cleaning, cuisine/city/price analysis, geographic plots and rating comparisons.",
+      "impact": "Delivery rating gap largely disappeared after excluding 2,148 unrated restaurants (3.38 vs 3.47).",
+      "status": "Work sample",
+      "technologies": [
+        "Python",
+        "Pandas",
+        "Seaborn",
+        "Jupyter"
+      ],
+      "github_url": "https://github.com/gaurav-nikam-ds/cognifyz-data-analysis-internship",
+      "demo_url": "",
+      "image_url": "",
+      "display_order": 5,
+      "featured": true
+    },
+    {
+      "title": "Trader Behavior Insights",
+      "category": "Data Analysis",
+      "description": "Merged historical trades and market sentiment by date to compare trader behaviour. Cleaned and joined two datasets; engineered PnL, trade frequency and profitability segments.",
+      "impact": "In the analysed data, stable performance separated disciplined traders; overtrading in Fear correlated with losses.",
+      "status": "Case study",
+      "technologies": [
+        "Python",
+        "Pandas",
+        "Seaborn",
+        "Jupyter"
+      ],
+      "github_url": "https://github.com/gaurav-nikam-ds/Trader-Behavior-Insights",
+      "demo_url": "",
+      "image_url": "",
+      "display_order": 6,
+      "featured": true
+    },
+    {
+      "title": "ML Practice Lab",
+      "category": "Machine Learning",
+      "description": "Structured practice on a deliberately messy synthetic churn dataset: 12,150 rows × 29 fields. Completed loading, inspection, cleaning and EDA; checked plots against numeric evidence.",
+      "impact": "26 documented exercises completed; modelling and evaluation sections remain pending.",
+      "status": "In progress",
+      "technologies": [
+        "Pandas",
+        "NumPy",
+        "Matplotlib",
+        "Seaborn"
+      ],
+      "github_url": "https://github.com/gaurav-nikam-ds/Machine-Learning-Practice",
+      "demo_url": "",
+      "image_url": "",
+      "display_order": 7,
+      "featured": true
+    },
+    {
+      "title": "Diabetes Risk Predictor",
+      "category": "Machine Learning",
+      "description": "Educational diabetes-risk app using 8 inputs and 100,000 dataset records. Cleaned data; class-weighted XGBoost pipeline; built retraining script and Streamlit demo.",
+      "impact": "Glucose and HbA1c dominated model feature importance; educational only, not diagnostic.",
+      "status": "Prototype",
+      "technologies": [
+        "Python",
+        "XGBoost",
+        "Scikit-learn",
+        "Streamlit"
+      ],
+      "github_url": "https://github.com/gaurav-nikam-ds/diabetes-prediction-app",
+      "demo_url": "https://diabetes-prediction-app-pro.streamlit.app/",
+      "image_url": "",
+      "display_order": 8,
+      "featured": true
+    },
+    {
+      "title": "LexAI",
+      "category": "AI & NLP",
+      "description": "Indian legal-information prototype with ML classification and Gemini fallback. Data preparation, TF-IDF/Random Forest, Flask, SQLite, four user roles and container setup.",
+      "impact": "Documented category accuracy ~82% and risk accuracy ~75%; informational prototype, not legal advice.",
+      "status": "MCA capstone",
+      "technologies": [
+        "Python",
+        "Flask",
+        "NLP",
+        "SQLite"
+      ],
+      "github_url": "https://github.com/gaurav-nikam-ds/LexAI",
+      "demo_url": "https://lexai-india.onrender.com/",
+      "image_url": "",
+      "display_order": 9,
+      "featured": true
+    },
+    {
+      "title": "ClipForge AI Studio",
+      "category": "Software Engineering",
+      "description": "Browser-first video editing and captioning prototype with a separate Python captioning MVP. Timeline editing, SRT import/export, canvas output and optional local transcription; smoke-test setup.",
+      "impact": "Implemented controls and smoke tests; end-to-end real-media export/transcription still need validation.",
+      "status": "Prototype",
+      "technologies": [
+        "JavaScript",
+        "Python",
+        "FFmpeg",
+        "Playwright"
+      ],
+      "github_url": "https://github.com/gaurav-nikam-ds/clipforge-ai",
+      "demo_url": "",
+      "image_url": "",
+      "display_order": 10,
+      "featured": true
+    },
+    {
+      "title": "Portfolio Web Application",
+      "category": "Software Engineering",
+      "description": "Flask-backed portfolio with editable data, API endpoints and a static frontend. Flask/SQLAlchemy models, SQLite/PostgreSQL configuration, Docker and pytest setup.",
+      "impact": "Documented local/deployment workflows, project/skills APIs and analytics/contact routes.",
+      "status": "Project",
+      "technologies": [
+        "Flask",
+        "SQLAlchemy",
+        "Docker",
+        "PostgreSQL"
+      ],
+      "github_url": "https://github.com/gaurav-nikam-ds/portfolio",
+      "demo_url": "",
+      "image_url": "",
+      "display_order": 11,
+      "featured": true
+    }
+  ],
+  "skills": {
+    "Business analysis & BI": [
+      {
+        "name": "KPI definition",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      },
+      {
+        "name": "Power BI",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      },
+      {
+        "name": "DAX",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      },
+      {
+        "name": "Tableau",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      },
+      {
+        "name": "Excel",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      }
+    ],
+    "SQL & relational data": [
+      {
+        "name": "PostgreSQL",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      },
+      {
+        "name": "SQLite",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      },
+      {
+        "name": "JOINs",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      },
+      {
+        "name": "CASE",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      },
+      {
+        "name": "window functions",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      },
+      {
+        "name": "subqueries",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      }
+    ],
+    "Python & data quality": [
+      {
+        "name": "Pandas",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      },
+      {
+        "name": "NumPy",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      },
+      {
+        "name": "EDA",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      },
+      {
+        "name": "Matplotlib",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      },
+      {
+        "name": "Seaborn",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      },
+      {
+        "name": "Jupyter",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      }
+    ],
+    "Analytics readiness": [
+      {
+        "name": "Data dictionary",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      },
+      {
+        "name": "ERD",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      },
+      {
+        "name": "KPI guardrails",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      },
+      {
+        "name": "source mapping",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      },
+      {
+        "name": "QA",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      }
+    ],
+    "Machine learning & NLP": [
+      {
+        "name": "Scikit-learn",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      },
+      {
+        "name": "Logistic Regression",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      },
+      {
+        "name": "XGBoost",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      },
+      {
+        "name": "TF-IDF",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      },
+      {
+        "name": "Random Forest",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      }
+    ],
+    "Apps & delivery": [
+      {
+        "name": "Streamlit",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      },
+      {
+        "name": "FastAPI",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      },
+      {
+        "name": "Flask",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      },
+      {
+        "name": "HTML/CSS/JS",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      },
+      {
+        "name": "GitHub Actions",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      },
+      {
+        "name": "Docker",
+        "level": "Project practice",
+        "proficiency": 0,
+        "icon": ""
+      }
+    ]
+  },
+  "skill_evidence": {
+    "Business analysis & BI": "Retail profit drivers, sales forecast, factory downtime and decision-oriented dashboard design.",
+    "SQL & relational data": "Revenue, average order value, retention segments and cancellation analysis across customer/product/order tables.",
+    "Python & data quality": "Missingness, duplicate-ID checks, data profiling, grouping, feature engineering and numeric validation.",
+    "Analytics readiness": "90-field dictionary, 21 tracked deliverables, simulated-data source audit and handoff documentation.",
+    "Machine learning & NLP": "Held-out model evaluation, imbalance handling, pipelines, risk scoring and text classification.",
+    "Apps & delivery": "Interactive demos, API endpoints, Vercel/Streamlit deployment, Playwright browser QA and reproducible code."
+  },
+  "education": [
+    {
+      "degree": "Master of Computer Applications (MCA)",
+      "institution": "Sinhgad Institute of Management, Pune (SPPU)",
+      "year_range": "2024 – 2026",
+      "description": "Completed. Applied computer science, business analytics, databases and the LexAI MCA capstone.",
+      "display_order": 1
+    },
+    {
+      "degree": "Bachelor of Business Administration – Computer Applications (BBA-CA)",
+      "institution": "CMCS, Nashik (SPPU)",
+      "year_range": "2021 – 2024",
+      "description": "Completed. Business administration and computer applications foundation.",
+      "display_order": 2
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Associate Data Analyst in SQL",
+      "issuer": "DataCamp",
+      "year": "2026",
+      "display_order": 1
+    },
+    {
+      "title": "Introduction to Power BI",
+      "issuer": "DataCamp",
+      "year": "2026",
+      "display_order": 2
+    },
+    {
+      "title": "SQL (Basic, Intermediate, Advanced)",
+      "issuer": "HackerRank",
+      "year": "2026",
+      "display_order": 3
+    },
+    {
+      "title": "Python 101 for Data Science",
+      "issuer": "IBM",
+      "year": "2025",
+      "display_order": 4
+    },
+    {
+      "title": "Advanced Excel, PowerPoint & Word",
+      "issuer": "ExcelR",
+      "year": "2022",
+      "display_order": 5
+    },
+    {
+      "title": "Machine Learning with Python",
+      "issuer": "Anaconda",
+      "year": "2025",
+      "display_order": 6
+    },
+    {
+      "title": "Artificial Intelligence: Concepts & Techniques",
+      "issuer": "NPTEL",
+      "year": "2025",
+      "display_order": 7
+    },
+    {
+      "title": "Machine Learning Statistical Foundations",
+      "issuer": "Wolfram Research",
+      "year": "2025",
+      "display_order": 8
+    },
+    {
+      "title": "Microsoft Azure AI Essentials",
+      "issuer": "Microsoft",
+      "year": "2025",
+      "display_order": 9
+    },
+    {
+      "title": "Azure Data Engineer Associate (DP-203) Prep",
+      "issuer": "LinkedIn / Microsoft Press",
+      "year": "2025",
+      "display_order": 10
+    },
+    {
+      "title": "Introduction to Large Language Models",
+      "issuer": "Google",
+      "year": "2025",
+      "display_order": 11
+    },
+    {
+      "title": "Introduction to Generative AI",
+      "issuer": "Google",
+      "year": "2025",
+      "display_order": 12
+    },
+    {
+      "title": "British Airways Data Science Simulation",
+      "issuer": "Forage",
+      "year": "2025",
+      "display_order": 13
+    },
+    {
+      "title": "Deloitte Australia Data Analytics Simulation",
+      "issuer": "Forage",
+      "year": "2025",
+      "display_order": 14
+    },
+    {
+      "title": "Data Science Tools",
+      "issuer": "IBM",
+      "year": "2025",
+      "display_order": 15
+    },
+    {
+      "title": "Data Science 101",
+      "issuer": "IBM",
+      "year": "2025",
+      "display_order": 16
+    },
+    {
+      "title": "Python Programming and SQL",
+      "issuer": "ExcelR",
+      "year": "2022",
+      "display_order": 17
+    }
+  ],
+  "experience": [
+    {
+      "role": "Data Analysis Intern",
+      "company": "VELOOP Rewards",
+      "location": "Remote",
+      "start_date": "Oct 2026",
+      "end_date": "Nov 2026",
+      "description": "• Built a 25-section analytics reviewer workspace: 18 analytical specifications and 7 interactive dashboard prototypes.\n• Profiled 1,000 clean user records and a 1,008-row messy audit sheet using pandas and SQL; found 8 repeated ID rows and 1 missing registration timestamp.\n• Defined KPI requirements, source coverage, validation rules, a 90-field dictionary, logical ERD, pipeline design and ownership handoff.\n• Tracked 21 deliverables; 11/11 browser tests passed and 25 sections received a WCAG 2.1 A/AA scan. Assignment data was simulated; no production integration.",
+      "technologies": [
+        "Python",
+        "SQL",
+        "KPI reporting",
+        "Data quality",
+        "Playwright"
+      ],
+      "display_order": 1
+    }
+  ],
+  "testimonials": []
+}

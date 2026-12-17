@@ -28,7 +28,6 @@ STATIC_FOLDER = os.path.join(os.path.dirname(__file__), 'static')
 
 # Thread lock and initialization tracking to prevent SQLite concurrency issues on Vercel
 db_init_lock = threading.Lock()
-db_initialized = False
 
 
 def create_app():
@@ -72,58 +71,23 @@ def create_app():
         'availability_status': 'Open to opportunities',
     }
 
+    from content_refresh import CONTENT, refresh_content
+    FALLBACK_PROFILE.update(CONTENT["profile"])
+
     def _ensure_db():
         """Ensure database tables exist and are seeded. Safe to call multiple times."""
-        global db_initialized
-        if db_initialized:
+        if app.extensions.get('portfolio_initialized'):
             return
-
-        db_uri = app.config.get('SQLALCHEMY_DATABASE_URI', '')
-        if db_uri.startswith('sqlite:///'):
-            db_path = db_uri.replace('sqlite:///', '')
-            # If the database file is non-empty, we can assume it's already initialized and seeded.
-            if os.path.exists(db_path) and os.path.getsize(db_path) > 0:
-                db_initialized = True
-                return
-
         with db_init_lock:
-            if db_initialized:
+            if app.extensions.get('portfolio_initialized'):
                 return
-            if db_uri.startswith('sqlite:///'):
-                db_path = db_uri.replace('sqlite:///', '')
-                if os.path.exists(db_path) and os.path.getsize(db_path) > 0:
-                    db_initialized = True
-                    return
-
             try:
                 db.create_all()
-                from models import Project
-                if not Project.query.first():
-                    logger.info("Database is empty. Running auto-seed...")
-                    from seed_db import PROJECTS, SKILLS, EDUCATION, CERTIFICATIONS, TESTIMONIALS
-                    from models import Skill, Education, Certification, Testimonial, SiteProfile
-                    
-                    for p in PROJECTS:
-                        db.session.add(Project(**p))
-                    for category, name, level, proficiency, icon in SKILLS:
-                        db.session.add(Skill(category=category, name=name, level=level,
-                                              proficiency=proficiency, icon=icon))
-                    for e in EDUCATION:
-                        db.session.add(Education(**e))
-                    for c in CERTIFICATIONS:
-                        db.session.add(Certification(**c))
-                    for t in TESTIMONIALS:
-                        db.session.add(Testimonial(**t))
-                    
-                    if not SiteProfile.query.first():
-                        db.session.add(SiteProfile(**{k: v for k, v in FALLBACK_PROFILE.items() if k != 'id'}))
-                    
-                    db.session.commit()
-                    logger.info("Auto-seed completed successfully.")
-                db_initialized = True
+                refresh_content()
+                app.extensions['portfolio_initialized'] = True
             except Exception as ex:
                 db.session.rollback()
-                logger.error(f"Auto-seed / db creation failed: {ex}")
+                logger.error("Portfolio initialization failed: %s", ex)
 
     with app.app_context():
         _ensure_db()
@@ -208,7 +172,7 @@ def create_app():
             projects = Project.query.filter_by(featured=True).order_by(Project.display_order, Project.id).all()
             return jsonify([p.to_dict() for p in projects])
         except Exception:
-            return jsonify([])
+            return jsonify(CONTENT["projects"])
 
     @app.route('/api/skills')
     def get_skills():
@@ -220,7 +184,7 @@ def create_app():
                 grouped.setdefault(s.category, []).append(s.to_dict())
             return jsonify(grouped)
         except Exception:
-            return jsonify({})
+            return jsonify(CONTENT["skills"])
 
     @app.route('/api/education')
     def get_education():
@@ -229,7 +193,7 @@ def create_app():
             items = Education.query.order_by(Education.display_order).all()
             return jsonify([e.to_dict() for e in items])
         except Exception:
-            return jsonify([])
+            return jsonify(CONTENT["education"])
 
     @app.route('/api/certifications')
     def get_certifications():
@@ -238,7 +202,7 @@ def create_app():
             items = Certification.query.order_by(Certification.display_order).all()
             return jsonify([c.to_dict() for c in items])
         except Exception:
-            return jsonify([])
+            return jsonify(CONTENT["certifications"])
 
     @app.route('/api/testimonials')
     def get_testimonials():
@@ -648,7 +612,7 @@ def create_app():
             items = Experience.query.order_by(Experience.display_order, Experience.id).all()
             return jsonify([e.to_dict() for e in items])
         except Exception:
-            return jsonify([])
+            return jsonify(CONTENT["experience"])
 
     @app.route('/api/blog')
     def get_blog():
@@ -671,7 +635,7 @@ def create_app():
             from models import SiteProfile
             profile = SiteProfile.query.first()
             if not profile:
-                profile = SiteProfile()
+                profile = SiteProfile(**CONTENT["profile"])
                 db.session.add(profile)
                 db.session.commit()
             return jsonify(profile.to_dict())
@@ -839,6 +803,7 @@ def create_app():
             'show_education': True,
             'show_certifications': True,
             'show_testimonials': True,
+            'show_blog': True,
             'show_contact': True,
             'show_header': True,
             'show_footer': True,
@@ -1022,3 +987,4 @@ if __name__ == '__main__':
     with app.app_context():
         db.create_all()
     app.run(host='0.0.0.0', port=int(os.getenv('PORT', 5000)), debug=app.config.get('DEBUG', False))
+

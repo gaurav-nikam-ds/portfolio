@@ -4,6 +4,14 @@
 
 Local development and deployment documentation.
 
+## Recruiter portfolio refresh
+
+The public portfolio content is maintained in `backend/static/portfolio-content.json`. The versioned refresh in `backend/content_refresh.py` applies the updated public work samples, skills, education, credentials and internship once, without clearing other records. The same snapshot provides a fallback when the database is unavailable. Existing admin edits made after that revision remain authoritative. `python backend/seed_db.py` is non-destructive and does not reset the database.
+
+The updated PDF is served by `/api/resume`. Project links point to their individual repositories rather than the main profile.
+
+
+
 **Quick Local Development**
 - **Prerequisites:** Python 3.11+, Git
 - If you already have the project folder locally, skip the `git clone` step and start from that folder.
@@ -162,3 +170,4 @@ Built from the original project files in `backend/`.
 
 
 [Author profile](https://github.com/gaurav-nikam-ds)
+

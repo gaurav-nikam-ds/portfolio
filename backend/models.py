@@ -294,3 +294,10 @@ class AnalyticsEvent(db.Model):
 
 
 
+
+
+
+class ContentRevision(db.Model):
+    """Tracks applied public content revisions without resetting later edits."""
+    __tablename__ = 'content_revisions'
+    revision = db.Column(db.String(100), primary_key=True)

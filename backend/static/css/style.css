@@ -4134,3 +4134,19 @@ body.has-cursor * {
 .id-card-inner {
   transform-origin: center center;
 }
+
+
+/* Recruiter review improvements: evidence cards instead of arbitrary scores. */
+.evidence-link { margin: 0.65rem 0 1.25rem; }
+.evidence-link a { color: var(--accent); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.skill-tags { gap: 0.5rem; margin: 0.7rem 0; flex-wrap: wrap; }
+.skill-evidence { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-top: 0.75rem; }
+.project-card { display: flex; flex-direction: column; }
+.project-card .project-links { margin-top: auto !important; padding-top: 1.1rem; }
+.project-impact { line-height: 1.6; }
+.project-impact strong { color: var(--text); font-size: 0.75rem; text-transform: uppercase; letter-spacing: .04em; }
+.project-img-wrapper img { object-fit: contain !important; object-position: center; background: var(--bg-card); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .project-card, .card { transition: none !important; }
+}

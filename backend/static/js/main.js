@@ -3,33 +3,14 @@
 
   const API = '/api';
 
-  // Global fallbacks
-  const FALLBACK = {
-    projects: [
-      { id: 1, title: 'Sales Forecasting Engine', category: 'Machine Learning', description: 'LSTM networks for monthly sales predictions.', status: 'completed', technologies: ['Python', 'TensorFlow', 'pandas'] },
-      { id: 2, title: 'Telecom Churn Dashboard', category: 'Data Analytics', description: 'Power BI report analyzing subscriber loss patterns.', status: 'completed', technologies: ['Power BI', 'SQL', 'DAX'] },
-      { id: 3, title: 'SQL Query Optimizer', category: 'Software Dev', description: 'Rule-based parse-tree optimizer in Python.', status: 'completed', technologies: ['Python', 'SQL', 'AST'] }
-    ],
-    skills: {
-      'Programming & Database': [
-        { name: 'Python', level: 'Advanced', proficiency: 90, icon: '🐍' },
-        { name: 'SQL (PostgreSQL)', level: 'Advanced', proficiency: 85, icon: '💾' }
-      ],
-      'Analytics & BI': [
-        { name: 'Power BI', level: 'Intermediate', proficiency: 80, icon: '📊' },
-        { name: 'Excel (Advanced)', level: 'Advanced', proficiency: 88, icon: '📈' }
-      ]
-    },
-    education: [
-      { degree: 'Master of Computer Applications', institution: 'Sinhgad Institute of Management', year_range: '2024 – 2026', description: 'Data structures, database management, and soft skills.' }
-    ],
-    certifications: [
-      { title: 'Google Advanced Data Analytics', issuer: 'Coursera', year: '2024' }
-    ],
-    testimonials: [
-      { author_name: 'Academic Coordinator', author_title: 'Sinhgad Institute', quote: 'A dedicated student with exceptional analytical skill.', avatar_initial: 'AC' }
-    ]
-  };
+  // Repository-backed, evidence-based content; never invent sample work.
+  let FALLBACK = { projects: [], skills: {}, education: [], certifications: [], experience: [], testimonials: [], profile: null, skill_evidence: {} };
+  async function loadPortfolioContent() {
+    try {
+      const response = await fetch('/portfolio-content.json');
+      if (response.ok) FALLBACK = await response.json();
+    } catch { /* The API remains available if the static snapshot fails. */ }
+  }
 
   // Helper query selectors
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
@@ -39,7 +20,7 @@
     if (!str) return '';
     const d = document.createElement('div');
     d.textContent = str;
-    return d.innerHTML;
+    return d.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
   async function safeFetch(endpoint, fallback) {
@@ -56,7 +37,7 @@
   // Theme System
   // -----------------------------------------------------------------
   let currentPalette = 'neon';
-  let currentMode = localStorage.getItem('theme_mode') || 'dark';
+  let currentMode = localStorage.getItem('theme_mode') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
 
   function initTheme() {
     const root = document.documentElement;
@@ -258,12 +239,12 @@
         </div>
         <h3>${escapeHtml(p.title)}</h3>
         <p>${escapeHtml(p.description)}</p>
-        ${p.impact ? `<div class="project-impact">${escapeHtml(p.impact)}</div>` : ''}
+        ${p.impact ? `<div class="project-impact"><strong>Documented finding</strong><br>${escapeHtml(p.impact)}</div>` : ''}
         <div class="tag-row">${(p.technologies || []).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>
         ${(p.github_url || p.demo_url) ? `
         <div class="project-links" style="display:flex;gap:0.6rem;margin-top:1.25rem;flex-wrap:wrap;">
-          ${p.github_url ? `<a href="${escapeHtml(p.github_url)}" target="_blank" rel="noopener" class="btn btn-secondary" style="padding:0.4rem 0.9rem;font-size:0.8rem;">🐙 GitHub</a>` : ''}
-          ${p.demo_url ? `<a href="${escapeHtml(p.demo_url)}" target="_blank" rel="noopener" class="btn btn-primary" style="padding:0.4rem 0.9rem;font-size:0.8rem;">🚀 Live Demo</a>` : ''}
+          ${p.github_url ? `<a href="${escapeHtml(p.github_url)}" target="_blank" rel="noopener" class="btn btn-secondary" style="padding:0.4rem 0.9rem;font-size:0.8rem;">Source code ↗</a>` : ''}
+          ${p.demo_url ? `<a href="${escapeHtml(p.demo_url)}" target="_blank" rel="noopener" class="btn btn-primary" style="padding:0.4rem 0.9rem;font-size:0.8rem;">Live demo ↗</a>` : ''}
         </div>` : ''}
       </div>
     `).join('') || '<p>No projects yet.</p>';
@@ -276,25 +257,10 @@
     grid.innerHTML = categories.map(cat => `
       <div class="skill-cat reveal">
         <h3>${escapeHtml(cat)}</h3>
-        ${skills[cat].map(s => `
-          <div class="skill-row">
-            <div class="skill-row-head">
-              <span>${escapeHtml(s.icon || '⚡')} ${escapeHtml(s.name)}</span>
-              <span class="level">${escapeHtml(s.level || '')} (${s.proficiency || 80}%)</span>
-            </div>
-            <div class="skill-bar">
-              <div class="skill-bar-fill" data-target="${s.proficiency || 80}" style="width: 0%;"></div>
-            </div>
-          </div>
-        `).join('')}
+        <div class="tag-row skill-tags">${skills[cat].map(s => `<span class="tag">${escapeHtml(s.name)}</span>`).join('')}</div>
+        ${FALLBACK.skill_evidence[cat] ? `<p class="skill-evidence">${escapeHtml(FALLBACK.skill_evidence[cat])}</p>` : ''}
       </div>
-    `).join('') || '<p>No skills uploaded.</p>';
-
-    setTimeout(() => {
-      $$('.skill-bar-fill', grid).forEach(bar => {
-        bar.style.width = bar.dataset.target + '%';
-      });
-    }, 50);
+    `).join('') || '<p>Skills are currently unavailable.</p>';
   }
 
   function renderEducation(items) {
@@ -637,15 +603,17 @@
       }
     }
 
-    document.title = `${escapeHtml(p.full_name)} — ${escapeHtml(p.job_title)}`;
+    document.title = `${p.full_name} — ${p.job_title}`;
     const metaDesc = $('meta[name="description"]');
     if (metaDesc && p.bio) {
-      metaDesc.setAttribute('content', `${escapeHtml(p.full_name)} — ${escapeHtml(p.job_title)}. ${escapeHtml(p.tagline || '')}`);
+      metaDesc.setAttribute('content', `${p.full_name} — ${p.job_title}. ${p.bio || ''}`);
     }
 
     const heroTagline = $('#hero-tagline');
     if (heroTagline && p.tagline) {
-      heroTagline.textContent = escapeHtml(p.tagline);
+      heroTagline.textContent = p.tagline.trim() + ' ';
+      const animated = $('#typewriter-text');
+      if (animated) animated.hidden = p.tagline.trim() !== 'Turning raw data into';
     }
     const heroSubtitle = $('.hero .subtitle');
     if (heroSubtitle && p.bio) {
@@ -672,15 +640,7 @@
     const heroCardPhone = $('#hero-card-phone');
     if (heroCardPhone && p.phone) heroCardPhone.textContent = p.phone;
 
-    if (p.linkedin_url) {
-      $$('a[href*="linkedin.com"]').forEach(a => a.href = p.linkedin_url);
-    }
-    if (p.github_url) {
-      $$('a[href*="github.com"]').forEach(a => a.href = p.github_url);
-    }
-    if (p.leetcode_url) {
-      $$('a[href*="leetcode.com"]').forEach(a => a.href = p.leetcode_url);
-    }
+
   }
 
   // -----------------------------------------------------------------
@@ -1119,7 +1079,7 @@
   // -----------------------------------------------------------------
   function initTypewriter() {
     const el = document.getElementById('typewriter-text');
-    if (!el) return;
+    if (!el || el.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const phrases = [
       'decisions that matter',
       'predictive ML models',
@@ -1159,6 +1119,10 @@
     setTimeout(type, 2000);
   }
 
+  function hideEmptySection(name) {
+    [name, 'nav-' + name, 'drawer-' + name].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
+  }
+
   // DOM Loaded Init
   document.addEventListener('DOMContentLoaded', async () => {
     const yearEl = $('#year');
@@ -1171,7 +1135,7 @@
     initContactForm();
     initCountUp();
     trackPageView();
-    await applySiteSettings();
+    await Promise.all([applySiteSettings(), loadPortfolioContent()]);
 
     const [projects, skills, education, certifications, testimonials, experience, blog, profile] = await Promise.all([
       safeFetch('/projects', FALLBACK.projects),
@@ -1179,9 +1143,9 @@
       safeFetch('/education', FALLBACK.education),
       safeFetch('/certifications', FALLBACK.certifications),
       safeFetch('/testimonials', FALLBACK.testimonials),
-      safeFetch('/experience', []),
+      safeFetch('/experience', FALLBACK.experience),
       safeFetch('/blog', []),
-      safeFetch('/profile', null),
+      safeFetch('/profile', FALLBACK.profile),
     ]);
 
     renderProjects(projects);
@@ -1189,8 +1153,10 @@
     renderEducation(education);
     renderCertifications(certifications);
     renderTestimonials(testimonials);
+    if (!testimonials.length) hideEmptySection('testimonials');
     renderWorkExperience(experience);
     renderBlog(blog);
+    if (!blog.length) hideEmptySection('blog');
     applyProfile(profile);
 
     initRevealOnScroll();
@@ -1451,3 +1417,4 @@
   });
 
 })();
+
