@@ -36,29 +36,28 @@
   // -----------------------------------------------------------------
   // Theme System
   // -----------------------------------------------------------------
-  let currentPalette = 'editorial';
-  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
-  let themeChoice = 'system';
-  try { themeChoice = localStorage.getItem('portfolio_theme') || 'system'; } catch {}
-  if (!['system','light','dark'].includes(themeChoice)) themeChoice = 'system';
-  let currentMode = 'light';
+  let currentPalette = 'neon';
+  let currentMode = localStorage.getItem('theme_mode') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+
   function initTheme() {
     const root = document.documentElement;
-    const select = $('#theme-toggle');
-    if (!select) return;
+    const btn = $('#theme-toggle');
+    if (!btn) return;
+
     const sync = () => {
-      currentMode = themeChoice === 'system' ? (systemTheme.matches ? 'dark' : 'light') : themeChoice;
-      root.dataset.theme = currentMode;
-      select.value = themeChoice;
-      $('meta[name="theme-color"]')?.setAttribute('content', currentMode === 'dark' ? '#101b1c' : '#f7f8f5');
+      root.setAttribute('data-theme', `${currentPalette}-${currentMode}`);
+      btn.innerHTML = currentMode === 'dark' ? '☀️ LIGHT' : '☾ DARK';
+      btn.setAttribute('aria-label', currentMode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     };
+
+    // Initial theme set
     sync();
-    select.addEventListener('change', () => {
-      themeChoice = select.value;
-      try { localStorage.setItem('portfolio_theme', themeChoice); } catch {}
+
+    btn.addEventListener('click', () => {
+      currentMode = currentMode === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('theme_mode', currentMode);
       sync();
     });
-    systemTheme.addEventListener('change', () => { if (themeChoice === 'system') sync(); });
   }
 
   // -----------------------------------------------------------------
@@ -203,85 +202,52 @@
   // -----------------------------------------------------------------
   let allProjects = [];
   let showAllProjects = false;
-  let currentCategory = 'All';
-  let query = '';
-  const caseStudies = {
-    'VELOOP Data Readiness Blueprint': {
-      metric:'21', label:'Tracked deliverables', note:'Simulated assignment data',
-      question:'How can an analytics team establish trustworthy metrics before dashboards are built?',
-      method:'Profiled 1,000 clean and 1,008 messy user records; specified KPI rules, source coverage, a 90-field data dictionary, logical ERD and QA checks.',
-      action:'Use the handoff to prioritise source gaps and validate definitions before production integration.'
-    },
-    'SuperStore Sales Dashboard & Forecast': {
-      question:'Which product, geography and discount patterns drive retail profitability, and how might demand evolve?',
-      method:'Used Python EDA, DAX measures and Power BI to examine sales, margin, categories and geography; added a 20-day ETS forecast with a 95% interval.',
-      action:'Investigate the loss-making table category and discount thresholds; use seasonal patterns to plan inventory.'
-    },
-    'Customer Churn Prediction': {
-      question:'Which telecom customers should be prioritised for retention outreach?',
-      method:'Cleaned 7,043 customer records; trained and evaluated a logistic regression pipeline, built risk segments and deployed a Streamlit dashboard.',
-      action:'Prioritise the high-risk segment for retention testing; validate intervention outcomes before claiming business impact.'
-    },
-    'SQL Practice & E-commerce Analysis': {
-      metric:'7',label:'Documented SQL scripts',note:'Relational analysis',
-      question:'How can order, product and customer data explain commercial performance?',
-      method:'Created queries using joins, aggregations, CASE, COALESCE, subqueries and window functions across three relational tables.',
-      action:'Track revenue, average order value, repeat purchasing, cancellations and payment patterns to investigate operational issues.'
-    },
-    'Restaurant Market Analysis': {
-      metric:'9,551',label:'Restaurant records analysed',note:'Exploratory analysis',
-      question:'How do location, cuisine, price and service options relate to restaurant ratings?',
-      method:'Cleaned 21 columns, compared segments and geographic distribution, and rechecked rating averages after excluding unrated records.',
-      action:'Avoid treating unavailable ratings as low ratings; review reliable segment comparisons before recommending delivery changes.'
-    },
-    'Trader Behavior Insights': {
-      metric:'2',label:'Datasets merged',note:'Historical trade analysis',
-      question:'How does behaviour and profitability vary across market sentiment conditions?',
-      method:'Joined trades and sentiment by date; engineered PnL, trade frequency and profitability segments.',
-      action:'Investigate observed behavioural patterns and validate on additional periods rather than assuming causation.'
-    },
-    'ML Practice Lab': {metric:'26',label:'Documented exercises',note:'In progress'},
-    'Diabetes Risk Predictor': {metric:'100k',label:'Dataset records',note:'Educational prototype · not diagnostic'},
-    'LexAI': {metric:'4',label:'Application user roles',note:'MCA capstone · informational prototype'},
-    'ClipForge AI Studio': {metric:'MVP',label:'Browser video editing',note:'Prototype · validation pending'},
-    'Portfolio Web Application': {metric:'API',label:'Editable portfolio',note:'Flask application'}
-  };
+
   function renderProjects(projects) {
-    allProjects = Array.isArray(projects) ? projects : [];
-    const count = $('#count-projects'); if (count) count.textContent = allProjects.length;
-    const cats = ['All', ...new Set(allProjects.map(p => p.category).filter(Boolean))];
-    const row = $('#project-filters');
-    if (row) {
-      row.innerHTML = cats.map((c,i) => `<button type="button" class="filter-btn${i===0?' active':''}" aria-pressed="${i===0}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join('');
-      row.addEventListener('click', e => {
-        const btn = e.target.closest('.filter-btn'); if (!btn) return;
-        $$('.filter-btn',row).forEach(b => {b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed', String(b===btn));});
-        currentCategory = btn.dataset.cat; showAllProjects = false; drawProjects();
+    allProjects = projects;
+    const cats = ['All', ...new Set(projects.map(p => p.category))];
+    const filterRow = $('#project-filters');
+    if (filterRow) {
+      filterRow.innerHTML = cats.map((c, i) =>
+        `<button class="filter-btn${i === 0 ? ' active' : ''}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`
+      ).join('');
+
+      filterRow.addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        $$('.filter-btn', filterRow).forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        showAllProjects = false;
+        drawProjects(cat === 'All' ? allProjects : allProjects.filter(p => p.category === cat));
       });
     }
-    $('#project-search')?.addEventListener('input', e => {query=e.target.value.trim().toLowerCase();showAllProjects=false;drawProjects();});
-    $('#show-more-projects')?.addEventListener('click', () => {showAllProjects=!showAllProjects;drawProjects();});
-    drawProjects();
+
+    drawProjects(projects);
   }
-  function drawProjects() {
-    const grid = $('#projects-grid'); if (!grid) return;
-    const filtered = allProjects.filter(p => (currentCategory==='All'||p.category===currentCategory) && (!query||[p.title,p.category,p.description,...(p.technologies||[])].join(' ').toLowerCase().includes(query)));
-    const visible = showAllProjects ? filtered : filtered.slice(0,6);
-    const result = $('#projects-count'); if(result) result.textContent = `Showing ${visible.length} of ${filtered.length} work samples`;
-    const more = $('#show-more-projects'); if(more){more.hidden=filtered.length<=6;more.textContent=showAllProjects?'Show selected work':`View all ${filtered.length} work samples`;more.setAttribute('aria-expanded',String(showAllProjects));}
-    grid.innerHTML = visible.map(p => {
-      const study=caseStudies[p.title]||{};
-      const visual = p.image_url ? `<div class="project-visual"><img loading="lazy" src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.title)} project screenshot"></div>` :
-        study.metric ? `<div class="project-visual"><div class="visual-evidence"><small>${escapeHtml(study.note)}</small><strong>${escapeHtml(study.metric)}</strong><span>${escapeHtml(study.label)}</span></div></div>` : '';
-      return `<article class="project-card">${visual}<div class="project-body">
-        <div class="project-head"><span class="project-cat">${escapeHtml(p.category||'')}</span><span class="project-status">${escapeHtml(p.status||'Work sample')}</span></div>
-        <h3>${escapeHtml(p.title)}</h3><p>${escapeHtml(p.description)}</p>
-        ${p.impact?`<div class="project-impact"><strong>Documented finding</strong>${escapeHtml(p.impact)}</div>`:''}
-        <div class="tag-row">${(p.technologies||[]).map(t=>`<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>
-        ${study.question?`<details class="case-details"><summary>Read case study</summary><dl><dt>Business question</dt><dd>${escapeHtml(study.question)}</dd><dt>Method</dt><dd>${escapeHtml(study.method)}</dd><dt>Suggested next action</dt><dd>${escapeHtml(study.action)}</dd></dl></details>`:''}
-        <div class="project-links">${p.github_url?`<a class="btn btn-secondary" href="${escapeHtml(p.github_url)}" target="_blank" rel="noopener">Source code ↗</a>`:''}${p.demo_url?`<a class="btn btn-primary" href="${escapeHtml(p.demo_url)}" target="_blank" rel="noopener">Live demo ↗</a>`:''}</div>
-        </div></article>`;
-    }).join('')||'<p>No work samples match your search. Try another term or category.</p>';
+
+  function drawProjects(projects) {
+    const grid = $('#projects-grid');
+    if (!grid) return;
+
+    grid.innerHTML = projects.map(p => `
+      <div class="project-card reveal in-view">
+        ${p.image_url ? `<div class="project-img-wrapper" style="width:100%;height:160px;overflow:hidden;border-radius:var(--radius-sm);margin-bottom:1rem;"><img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.title)}" style="width:100%;height:100%;object-fit:cover;" /></div>` : ''}
+        <div class="project-head">
+          <span class="project-cat">${escapeHtml(p.category || '')}</span>
+          <span class="project-status">${escapeHtml(p.status || 'completed')}</span>
+        </div>
+        <h3>${escapeHtml(p.title)}</h3>
+        <p>${escapeHtml(p.description)}</p>
+        ${p.impact ? `<div class="project-impact"><strong>Documented finding</strong><br>${escapeHtml(p.impact)}</div>` : ''}
+        <div class="tag-row">${(p.technologies || []).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>
+        ${(p.github_url || p.demo_url) ? `
+        <div class="project-links" style="display:flex;gap:0.6rem;margin-top:1.25rem;flex-wrap:wrap;">
+          ${p.github_url ? `<a href="${escapeHtml(p.github_url)}" target="_blank" rel="noopener" class="btn btn-secondary" style="padding:0.4rem 0.9rem;font-size:0.8rem;">Source code ↗</a>` : ''}
+          ${p.demo_url ? `<a href="${escapeHtml(p.demo_url)}" target="_blank" rel="noopener" class="btn btn-primary" style="padding:0.4rem 0.9rem;font-size:0.8rem;">Live demo ↗</a>` : ''}
+        </div>` : ''}
+      </div>
+    `).join('') || '<p>No projects yet.</p>';
   }
 
   function renderSkills(skills) {
@@ -302,7 +268,7 @@
     if (!el) return;
     el.innerHTML = items.map(e => `
       <div class="timeline-item reveal">
-        
+        <div class="timeline-dot">🎓</div>
         <div class="timeline-year">${escapeHtml(e.year_range)}</div>
         <div class="timeline-title">${escapeHtml(e.degree)}</div>
         <div class="timeline-sub">${escapeHtml(e.institution)}</div>
@@ -312,14 +278,19 @@
   }
 
   function renderCertifications(items) {
-    const grid = $('#cert-grid'); if(!grid) return;
-    const count = $('#count-certificates'); if(count) count.textContent=items.length;
-    const more=$('#show-more-certs'); let expanded=false;
-    function draw(){
-      grid.innerHTML=(expanded?items:items.slice(0,6)).map(c=>`<article class="cert-card"><span class="cert-badge" aria-hidden="true">✓</span><div><div class="cert-year">${escapeHtml(c.year||'')}</div><strong>${escapeHtml(c.title)}</strong><p>${escapeHtml(c.issuer)}</p>${c.credential_url?`<a href="${escapeHtml(c.credential_url)}" target="_blank" rel="noopener" class="text-link">View credential ↗</a>`:''}</div></article>`).join('')||'<p>No credentials added yet.</p>';
-      if(more){more.hidden=items.length<=6;more.textContent=expanded?'Show selected credentials':`View all ${items.length} credentials`;more.setAttribute('aria-expanded',String(expanded));}
-    }
-    more?.addEventListener('click',()=>{expanded=!expanded;draw();});draw();
+    const grid = $('#cert-grid');
+    if (!grid) return;
+    grid.innerHTML = items.map(c => `
+      <div class="cert-card reveal" style="display:flex; gap:1.25rem; background:var(--bg-card); border:1px solid var(--border); padding:1.25rem; border-radius:var(--radius); transition:transform var(--transition), border-color var(--transition);">
+        <span class="cert-badge" style="font-size:2rem; background:var(--accent-soft); width:54px; height:54px; display:flex; align-items:center; justify-content:center; border-radius:var(--radius-sm); border:1px solid var(--border); flex-shrink:0;">🏆</span>
+        <div>
+          <div class="cert-year" style="font-size:0.78rem; font-weight:700; color:var(--accent); text-transform:uppercase; margin-bottom:0.15rem;">${escapeHtml(c.year || '')}</div>
+          <strong style="font-size:1.02rem; display:block; color:var(--text);">${escapeHtml(c.title)}</strong>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.15rem;">${escapeHtml(c.issuer)}</p>
+          ${c.credential_url ? `<a href="${escapeHtml(c.credential_url)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="margin-top:0.6rem; padding:0.35rem 0.75rem; font-size:0.75rem;">View Credential ↗</a>` : ''}
+        </div>
+      </div>
+    `).join('') || '<p>No certifications added yet.</p>';
   }
 
   function renderTestimonials(items) {
@@ -344,7 +315,7 @@
     if (!timeline) return;
     timeline.innerHTML = items.map(e => `
       <div class="timeline-item reveal">
-        
+        <div class="timeline-dot">💼</div>
         <div class="timeline-year">${escapeHtml(e.start_date)} – ${escapeHtml(e.end_date)}</div>
         <div class="timeline-title">${escapeHtml(e.role)}</div>
         <div class="timeline-sub">${escapeHtml(e.company)} ${e.location ? `• ${escapeHtml(e.location)}` : ''}</div>
@@ -423,7 +394,7 @@
 
   // Global references for contact card/info dynamic populating
   let profileData = null;
-  let settingsData = {};
+  let settingsData = null;
 
   function updateIdCard(p, s) {
     if (!p || !s) return;
@@ -640,7 +611,7 @@
 
     const heroTagline = $('#hero-tagline');
     if (heroTagline && p.tagline) {
-      heroTagline.textContent = p.tagline.trim() === 'Turning raw data into' ? 'Turning raw data into decisions that matter.' : p.tagline.trim();
+      heroTagline.textContent = p.tagline.trim() + ' ';
       const animated = $('#typewriter-text');
       if (animated) animated.hidden = p.tagline.trim() !== 'Turning raw data into';
     }
@@ -805,7 +776,11 @@
         if (phoneRow) phoneRow.style.display = s.flashcard_show_phone ? 'flex' : 'none';
       }
 
-      // Public presentation uses the new theme control; other admin settings remain active.
+      // Palette theme management
+      if (s.theme_palette) {
+        currentPalette = s.theme_palette;
+        document.documentElement.setAttribute('data-theme', `${currentPalette}-${currentMode}`);
+      }
     } catch (e) { /* ignore */ }
   }
 
@@ -1158,7 +1133,8 @@
     initScrollEffects();
     initAdminLogin();
     initContactForm();
-    if (location.hostname === 'gauravnikam.vercel.app') trackPageView();
+    initCountUp();
+    trackPageView();
     await Promise.all([applySiteSettings(), loadPortfolioContent()]);
 
     const [projects, skills, education, certifications, testimonials, experience, blog, profile] = await Promise.all([
@@ -1183,7 +1159,11 @@
     if (!blog.length) hideEmptySection('blog');
     applyProfile(profile);
 
-
+    initRevealOnScroll();
+    initIdCardTilt();
+    initStarfield();
+    initUniversalCardTilt();
+    initTypewriter();
   });
 
   // -----------------------------------------------------------------
@@ -1403,8 +1383,8 @@
     const year = new Date().getFullYear();
 
     if (yearEl) yearEl.textContent = year;
-    if (copyEl && s.footer_tagline && s.footer_tagline !== 'Built with Flask, Python & a lot of coffee.') {
-      copyEl.innerHTML = `&copy; <span id="year">${year}</span> &mdash; ${escapeHtml(s.footer_tagline)}`;
+    if (copyEl && s.footer_tagline) {
+      copyEl.innerHTML = `&copy; <span id="year">${year}</span> &mdash; ${s.footer_tagline}`;
     }
 
     // Hide footer socials if disabled
@@ -1425,6 +1405,10 @@
         const res = await fetch('/api/site/settings');
         if (!res.ok) return;
         const s = await res.json();
+        initHeroBg(s);
+        initMagneticCursor(s);
+        initParticleTrail(s);
+        initGradientOrbs(s);
         applyFooterSettings(s);
       } catch (e) {
         // effects not critical — fail silently

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="system">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +7,7 @@
   <meta name="description" content="Gaurav Nikam — Data Analyst skilled in SQL, Python, Power BI, Tableau, and Machine Learning. Explore projects in sales forecasting, churn prediction, and risk modeling.">
   <meta name="keywords" content="Data Analyst, Python, SQL, Power BI, Tableau, Machine Learning, Gaurav Nikam, Pune">
   <meta name="author" content="Gaurav Nikam">
-  <meta name="theme-color" content="#f6f7f3">
+  <meta name="theme-color" content="#0b0e14">
   <meta name="api-base" content="%%API_BASE_URL%%">
   <link rel="canonical" href="https://gauravnikam.vercel.app/">
 
@@ -32,8 +32,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 
-  <script>try{const t=localStorage.getItem('portfolio_theme')||'system';document.documentElement.dataset.theme=t==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t;}catch{}</script>
-  <link rel="stylesheet" href="/css/recruiter.css?v=1">
+  <link rel="stylesheet" href="/css/style.css?v=3.2">
+  <link rel="stylesheet" href="/css/effects.css?v=3.1">
 
   <!-- Structured data -->
   <script type="application/ld+json">
@@ -53,96 +53,320 @@
   </script>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a><div id="scroll-progress" aria-hidden="true"></div>
-<div id="toast-stack" role="status" aria-live="polite"></div>
-<nav class="site-nav" aria-label="Main navigation">
-  <div class="nav-container container">
-    <a class="brand-link" href="#hero"><span class="brand-symbol" aria-hidden="true">GN</span><span class="nav-brand"><span>Gaurav</span> <span>Nikam</span></span></a>
-    <ul class="nav-links">
-      <li id="nav-projects"><a href="#projects">Work</a></li>
-      <li id="nav-about"><a href="#about">About</a></li>
-      <li id="nav-skills"><a href="#skills">Skills</a></li>
-      <li id="nav-experience"><a href="#work">Experience</a></li>
-      <li id="nav-education"><a href="#education">Education</a></li>
-      <li id="nav-certifications"><a href="#certifications">Credentials</a></li>
-      <li id="nav-testimonials" style="display:none"><a href="#testimonials">Endorsements</a></li>
-      <li id="nav-blog" style="display:none"><a href="#blog">Articles</a></li>
-      <li id="nav-contact"><a href="#contact">Contact</a></li>
-    </ul>
-    <div class="nav-actions"><label class="sr-only" for="theme-toggle">Color theme</label><select id="theme-toggle" class="theme-select" aria-label="Color theme"><option value="system">Auto theme</option><option value="light">Light</option><option value="dark">Dark</option></select><a class="btn btn-secondary nav-resume" href="/api/resume">Resume <span aria-hidden="true">↓</span></a><button id="hamburger" class="hamburger" aria-label="Open menu" aria-expanded="false">☰</button></div>
-  </div>
-</nav>
-<div id="drawer-overlay" class="drawer-overlay"></div>
-<aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
-  <a id="drawer-projects" href="#projects">Work</a><a id="drawer-about" href="#about">About</a><a id="drawer-skills" href="#skills">Skills</a><a id="drawer-experience" href="#work">Experience</a><a id="drawer-education" href="#education">Education</a><a id="drawer-certifications" href="#certifications">Credentials</a><a id="drawer-testimonials" href="#testimonials" style="display:none">Endorsements</a><a id="drawer-blog" href="#blog" style="display:none">Articles</a><a id="drawer-contact" href="#contact">Contact</a>
-</aside>
-<main id="main">
-  <section id="hero" class="hero container">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <div class="status-badge"><span class="dot"></span> Open to entry-level Data Analyst, BI &amp; MIS roles · Immediate joiner</div>
-        <p class="hero-role" id="hero-card-title">Data Analyst | BI &amp; MIS Reporting</p>
-        <h1 id="hero-card-name">Gaurav Nikam</h1>
-        <h2 class="hero-tagline" id="hero-tagline">Turning raw data into decisions that matter.</h2>
-        <p class="subtitle" id="hero-bio">MCA graduate with practical internship and project experience in SQL, Python, Power BI, Excel and Tableau. I turn business questions into validated analysis, clear dashboards and actionable recommendations.</p>
-        <div class="cta-row"><a href="#projects" class="btn btn-primary">Explore my work <span aria-hidden="true">↗</span></a><a href="#contact" class="btn btn-secondary">Get in touch</a></div>
-        <div class="hero-tools"><span>SQL</span><span>Python</span><span>Power BI</span><span>Excel</span><span>Tableau</span></div>
+  <!-- Custom cursor -->
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div class="bg-decor" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div id="toast-stack" role="status" aria-live="polite"></div>
+
+  <!-- ============ NAV ============ -->
+  <nav>
+    <div class="nav-container">
+      <div class="nav-brand"><span>Gaurav</span><span class="accent">Nikam</span></div>
+
+      <ul class="nav-links">
+        <li id="nav-about"><a href="#about">About</a></li>
+        <li id="nav-projects"><a href="#projects">Projects</a></li>
+        <li id="nav-skills"><a href="#skills">Skills</a></li>
+        <li id="nav-experience"><a href="#work">Experience</a></li>
+        <li id="nav-education"><a href="#education">Education</a></li>
+        <li id="nav-certifications"><a href="#certifications">Certifications</a></li>
+        <li id="nav-testimonials"><a href="#testimonials">Endorsements</a></li>
+        <li id="nav-blog"><a href="#blog">Blog</a></li>
+        <li id="nav-contact"><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme" title="Switch theme">☾ THEME</button>
+        <a href="/api/resume" class="btn btn-secondary" style="padding:0.5rem 1rem; font-size:0.82rem;">⬇ Resume</a>
+        <button id="hamburger" class="hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
       </div>
-      <aside class="hero-profile" aria-label="Professional profile">
-        <div class="portrait-frame"><img id="owner-image" src="/images/owner.jpg" alt="Gaurav Nikam" fetchpriority="high"><div class="portrait-caption"><span>Master of Computer Applications</span><strong>Class of 2026</strong></div></div>
-        <div class="profile-meta">
-          <span class="meta-label">Professional focus</span><p>Data quality · Analytics · Business Intelligence</p>
-          <div class="profile-location" id="id-card-location-row"><span class="icon" aria-hidden="true">⌖</span><span id="hero-card-location">Pune, Maharashtra, India</span></div>
+    </div>
+  </nav>
+
+  <div id="drawer-overlay" class="drawer-overlay"></div>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <a id="drawer-about" href="#about">About</a>
+    <a id="drawer-projects" href="#projects">Projects</a>
+    <a id="drawer-skills" href="#skills">Skills</a>
+    <a id="drawer-experience" href="#work">Experience</a>
+    <a id="drawer-education" href="#education">Education</a>
+    <a id="drawer-certifications" href="#certifications">Certifications</a>
+    <a id="drawer-testimonials" href="#testimonials">Endorsements</a>
+    <a id="drawer-blog" href="#blog">Blog</a>
+    <a id="drawer-contact" href="#contact">Contact</a>
+  </aside>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section id="hero" class="hero">
+      <!-- Background media limited only to the hero section -->
+      <div id="hero-bg-media" class="hero-bg-media" aria-hidden="true">
+        <div class="hero-bg-overlay"></div>
+      </div>
+      <div class="hero-grid container">
+        <div class="hero-copy">
+          <div class="status-badge"><span class="dot"></span> <span id="hero-status-text">Open to entry-level Data Analyst, BI &amp; MIS roles · Immediate joiner</span></div>
+          <h1><span id="hero-tagline">Turning raw data into </span><span class="gradient-text" id="typewriter-text">decisions that matter</span></h1>
+          <p class="subtitle" id="hero-bio">
+            MCA graduate with practical internship and project experience in SQL, Python, Power BI, Excel and Tableau. I turn business questions into validated analysis, clear dashboards and actionable recommendations.
+          </p>
+          <div class="cta-row">
+            <a href="#projects" class="btn btn-primary">View My Work →</a>
+            <a href="#contact" class="btn btn-secondary">Let's Talk</a>
+          </div>
+          <div class="stats-row">
+            <div><div class="stat-value" data-target="11">11</div><div class="stat-label">Work samples</div></div>
+            <div><div class="stat-value" data-target="7043">7,043</div><div class="stat-label">Telecom customers analysed</div></div>
+            <div><div class="stat-value" data-target="17">17</div><div class="stat-label">Credentials &amp; courses</div></div>
+            <div><div class="stat-value" data-target="21">21</div><div class="stat-label">Internship deliverables</div></div>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <div class="portfolio-layout-wrapper container">
+      <!-- Left Column: Sticky Sidebar -->
+      <aside class="portfolio-sidebar">
+        <div class="sidebar-card-container">
+          <div class="id-card-wrapper">
+            <div class="id-card">
+              <div class="id-card-lanyard-slot"></div>
+              <div class="id-card-hologram"></div>
+              <div class="id-card-shine"></div>
+              
+              <div class="id-card-header">
+                <span id="hero-card-label">PROFESSIONAL PROFILE</span>
+              </div>
+
+              <div class="id-card-body">
+                <div class="id-card-photo-area">
+                  <div class="id-card-photo-border">
+                    <img id="owner-image" src="/images/owner.jpg" alt="Gaurav Nikam — Data Analyst, BI and MIS Reporting">
+                  </div>
+                  <div class="id-card-status-badge">
+                    <span class="status-dot"></span>
+                    <span id="hero-card-copy">Open to opportunities</span>
+                  </div>
+                </div>
+
+                <div class="id-card-info-area">
+                  <h2 id="hero-card-name">Gaurav Nikam</h2>
+                  <p id="hero-card-title" class="profile-subtitle">Data Analyst | BI &amp; MIS Reporting</p>
+                </div>
+
+                <div class="id-card-details">
+                  <div class="id-card-detail-item" id="id-card-location-row">
+                    <span class="icon">
+                      <svg class="logo-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </span>
+                    <span id="hero-card-location">Pune, Maharashtra, India</span>
+                  </div>
+                  <div class="id-card-detail-item" id="id-card-email-row">
+                    <span class="icon">
+                      <svg class="logo-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    </span>
+                    <span id="hero-card-email">gauravnikam072@gmail.com</span>
+                  </div>
+                  <div class="id-card-detail-item" id="id-card-phone-row">
+                    <span class="icon">
+                      <svg class="logo-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    </span>
+                    <span id="hero-card-phone">+91 8669212675</span>
+                  </div>
+                </div>
+
+                <div class="id-card-socials" id="id-card-socials-row">
+                  <!-- Dynamically populated -->
+                </div>
+              </div><!-- /id-card-body -->
+
+            </div><!-- /id-card -->
+
+            <!-- Section Navigation Links — attached to right edge of ID card, vertically centered -->
+            <nav class="external-nav-links" aria-label="Section navigation">
+              <a href="#about" class="id-card-nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+                <span>About Me</span>
+              </a>
+              <a href="#projects" class="id-card-nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                <span>Projects</span>
+              </a>
+              <a href="#skills" class="id-card-nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                <span>Skills</span>
+              </a>
+              <a href="#work" class="id-card-nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+                <span>Experience</span>
+              </a>
+              <a href="#education" class="id-card-nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                <span>Education</span>
+              </a>
+              <a href="#certifications" class="id-card-nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                <span>Certifications</span>
+              </a>
+              <a href="#contact" class="id-card-nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <span>Contact</span>
+              </a>
+            </nav>
+          </div><!-- /id-card-wrapper -->
+        </div><!-- /sidebar-card-container -->
       </aside>
-    </div>
-    <div class="stats-row" aria-label="Portfolio evidence">
-      <div class="stat"><strong id="count-projects">11</strong><span>Work samples</span></div>
-      <div class="stat"><strong>7,043</strong><span>Customers analysed <small>Churn case study</small></span></div>
-      <div class="stat"><strong id="count-certificates">17</strong><span>Credentials &amp; courses</span></div>
-      <div class="stat"><strong>21</strong><span>Internship deliverables <small>Simulated assignment</small></span></div>
-    </div>
-  </section>
-  <section id="projects" class="section container">
-    <div class="section-intro"><div><h2>Selected work</h2><p>Business questions, evidence and reproducible analysis. Explore the decisions behind each project.</p></div><a class="text-link" href="https://github.com/gaurav-nikam-ds/gaurav-nikam-ds/blob/main/docs/case-studies.md" target="_blank" rel="noopener">Case study register ↗</a></div>
-    <div class="project-toolbar"><div id="project-filters" class="filter-row" aria-label="Project categories"></div><label class="search-control"><span class="sr-only">Search work samples</span><input id="project-search" type="search" placeholder="Search work…" autocomplete="off"></label></div>
-    <div class="project-results"><span id="projects-count" role="status" aria-live="polite">Loading projects…</span></div>
-    <div id="projects-grid" class="projects-grid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
-    <div class="show-more-row"><button id="show-more-projects" class="btn btn-secondary" hidden>View all work</button></div>
-  </section>
-  <section id="about" class="section container">
-    <div class="section-intro"><div><h2>How I approach analytics</h2><p>My focus is turning a business question into a clear, trustworthy decision, not just creating charts.</p></div></div>
-    <div class="approach-grid">
-      <article class="approach-card"><span class="step">01</span><h3>Understand the problem</h3><p>Define the objective, relevant KPIs and the stakeholders' decision before choosing the tools.</p></article>
-      <article class="approach-card"><span class="step">02</span><h3>Validate the evidence</h3><p>Profile the data, check missing values and duplicates, and document assumptions and limitations.</p></article>
-      <article class="approach-card"><span class="step">03</span><h3>Analyse &amp; explain</h3><p>Use SQL, Python, visualisation and appropriate statistical techniques to understand what the data supports.</p></article>
-      <article class="approach-card"><span class="step">04</span><h3>Recommend &amp; deliver</h3><p>Translate findings into practical options, decision-ready reports and traceable documentation.</p></article>
-    </div>
-  </section>
-  <section id="skills" class="section container">
-    <div class="section-intro"><div><h2>Skills in practice</h2><p>Capabilities supported by project evidence rather than arbitrary proficiency scores.</p></div></div>
-    <div id="skills-grid" class="skills-grid"><div class="skeleton"></div></div>
-  </section>
-  <section id="work" class="section container">
-    <div class="section-intro"><div><h2>Internship experience</h2><p>Hands-on deliverables, scope and outcomes.</p></div></div>
-    <div id="work-timeline" class="timeline"><div class="skeleton"></div></div>
-  </section>
-  <section id="education" class="section container">
-    <div class="section-intro"><div><h2>Education</h2><p>Business and computing foundations.</p></div></div>
-    <div id="education-timeline" class="timeline education-grid"></div>
-  </section>
-  <section id="certifications" class="section container">
-    <div class="section-intro"><div><h2>Credentials &amp; learning</h2><p>Professional courses, certifications and virtual simulations. Verification links are shown only when available.</p></div><a class="text-link" href="https://github.com/gaurav-nikam-ds/gaurav-nikam-ds/blob/main/docs/credentials.md" target="_blank" rel="noopener">Credential register ↗</a></div>
-    <div id="cert-grid" class="cert-grid"></div>
-    <div class="show-more-row"><button id="show-more-certs" class="btn btn-secondary" hidden>View all credentials</button></div>
-  </section>
-  <section id="testimonials" class="section container" style="display:none"><div class="section-intro"><div><h2>Endorsements</h2></div></div><div id="testimonial-grid" class="testimonial-grid"></div></section>
-  <section id="blog" class="section container" style="display:none"><div class="section-intro"><div><h2>Articles &amp; insights</h2></div></div><div id="blog-grid" class="projects-grid"></div></section>
+
+
+      <!-- Right Column: Scrollable Content -->
+      <div class="portfolio-main">
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section container">
+      <div class="section-intro reveal">
+        <span class="section-eyebrow">Who I Am</span>
+        <h2>About <span class="gradient-text">Me</span></h2>
+        <p>MCA graduate focused on business analytics, data quality and clear decision-ready reporting. I start with the business question, validate the data, choose the right method, and communicate what the evidence supports.</p>
+      </div>
+      <div class="card-grid reveal">
+        <div class="card glass hover-lift">
+          <span class="card-icon blue-glow">📊</span>
+          <h3>Data Analyst</h3>
+          <p>Power BI, Tableau, Excel, DAX and SQL for KPI reporting, retail profitability, customer retention and business questions.</p>
+        </div>
+        <div class="card glass hover-lift">
+          <span class="card-icon purple-glow">🤖</span>
+          <h3>ML Practitioner</h3>
+          <p>Practical projects in classification, feature engineering and held-out model evaluation using Scikit-learn and XGBoost.</p>
+        </div>
+        <div class="card glass hover-lift">
+          <span class="card-icon green-glow">🐍</span>
+          <h3>Python Developer</h3>
+          <p>Practical Python data cleaning, profiling, exploration, reproducible SQL checks and interactive analytical applications.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="section container">
+      <div class="section-intro reveal">
+        <span class="section-eyebrow">My Work</span>
+        <h2>Featured <span class="gradient-text">Projects</span></h2>
+        <p>Business questions, documented findings, analytical methods and reproducible work. Prototypes and simulated assignment data are clearly identified.</p>
+      </div>
+      <p class="evidence-link"><a href="https://github.com/gaurav-nikam-ds/gaurav-nikam-ds/blob/main/docs/case-studies.md" target="_blank" rel="noopener">Review six priority case studies ↗</a></p>
+      <div id="project-filters" class="filter-row"></div>
+      <div id="projects-grid" class="projects-grid">
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section id="skills" class="section container">
+      <div class="section-intro reveal">
+        <span class="section-eyebrow">My Engine Room</span>
+        <h2>Tech Stack &amp; <span class="gradient-text">Expertise</span></h2>
+        <p>Technical skills grouped by demonstrated practical work — no arbitrary proficiency percentages.</p>
+      </div>
+      <div id="skills-grid" class="skills-grid reveal">
+        <!-- Populated dynamically by main.js in a flat layout -->
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+      </div>
+    </section>
+
+    <section id="work" class="section container">
+      <div class="section-intro reveal">
+        <span class="section-eyebrow">Career Path</span>
+        <h2>Work <span class="gradient-text">Experience</span></h2>
+        <p>Internship experience with documented deliverables and explicit scope.</p>
+      </div>
+      <div id="work-timeline" class="timeline">
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section id="education" class="section container">
+      <div class="section-intro reveal">
+        <span class="section-eyebrow">My Path</span>
+        <h2>Education &amp; <span class="gradient-text">Journey</span></h2>
+        <p>From BBA to MCA — building the analytical foundation behind every project.</p>
+      </div>
+      <div id="education-timeline" class="timeline"></div>
+    </section>
+
+    <!-- ============ CERTIFICATIONS ============ -->
+    <section id="certifications" class="section container">
+      <div class="section-intro reveal">
+        <span class="section-eyebrow">Credentials</span>
+        <h2>Certifications &amp; <span class="gradient-text">Courses</span></h2>
+        <p>Selected credentials, professional learning and virtual simulations. Issuer verification links are shown only where available.</p>
+      </div>
+      <div id="cert-grid" class="cert-grid"></div>
+      <p class="evidence-link"><a href="https://github.com/gaurav-nikam-ds/gaurav-nikam-ds/blob/main/docs/credentials.md" target="_blank" rel="noopener">View complete credential register ↗</a></p>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section id="testimonials" class="section container">
+      <div class="section-intro reveal">
+        <span class="section-eyebrow">Testimonials</span>
+        <h2>Professional <span class="gradient-text">Endorsements</span></h2>
+        <p>What mentors and collaborators say about working with me.</p>
+      </div>
+      <div id="testimonial-grid" class="testimonial-grid"></div>
+    </section>
+
+    <!-- ============ HIRE ME ============ -->
+    <section id="hire-me" class="section container">
+      <div class="hire-me-card reveal">
+        <div class="hire-me-content">
+          <div class="status-badge" style="margin-bottom: 1rem; display: inline-flex;"><span class="dot pulse"></span> Available Now</div>
+          <h2>Looking for a <span class="gradient-text">Data Professional?</span></h2>
+          <p>I am available for <strong>entry-level analytics, BI and MIS roles</strong>. Let's discuss how I can bring data-driven value to your team.</p>
+          <div class="hire-perks">
+            <span>✔️ End-to-end Pipelines</span>
+            <span>✔️ Actionable Dashboards</span>
+            <span>✔️ Predictive ML Models</span>
+          </div>
+        </div>
+        <div class="hire-me-actions">
+          <a href="#contact" class="btn btn-primary" style="margin-bottom: 0.5rem; width: 100%; justify-content:center;">Message Me</a>
+          <a href="/api/resume" class="btn btn-secondary" style="width: 100%; justify-content:center;">Download Resume</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BLOG / ARTICLES ============ -->
+    <section id="blog" class="section container" style="display:none;">
+      <div class="section-intro reveal">
+        <span class="section-eyebrow">Articles</span>
+        <h2>Blog <span class="gradient-text">&amp; Insights</span></h2>
+        <p>Thoughts on data, machine learning, and the tech behind the work.</p>
+      </div>
+      <div id="blog-grid" class="projects-grid">
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
     <section id="contact" class="section container">
       <div class="section-intro reveal">
-        
-        <h2>Let’s talk about your data needs.</h2>
-        <p>Available for entry-level Data Analyst, BI and MIS reporting roles. Let’s discuss your team’s needs.</p>
+        <span class="section-eyebrow">Get In Touch</span>
+        <h2>Let's <span class="gradient-text">Connect</span></h2>
+        <p>Open to Data Analyst roles, internships, and collaboration. Available to join immediately.</p>
       </div>
 
       <div class="contact-grid reveal">
@@ -168,8 +392,8 @@
           </form>
         </div>
         <div class="contact-info-panel">
-          <h3>Contact directly</h3>
-          <p style="margin-bottom: 1.5rem;">Reach out by email, phone or professional network.</p>
+          <h3>Contact Details</h3>
+          <p style="margin-bottom: 1.5rem;">Feel free to reach out directly through any of these channels or by sending a message.</p>
           <div id="contact-info-list" style="display:flex; flex-direction:column; gap:1.25rem;">
             <!-- Populated dynamically by main.js -->
           </div>
@@ -177,8 +401,25 @@
       </div>
     </section>
 
-<footer id="site-footer"><div class="container footer-bar"><div><strong>Gaurav Nikam</strong><p class="footer-copy" id="footer-copy-text">© <span id="year">2026</span> Gaurav Nikam.</p></div><div id="footer-socials-list" class="footer-socials-row"></div><div class="footer-actions"><a href="/api/resume">Resume ↓</a><a id="admin-portal-link" href="#" aria-label="Admin login">Admin</a></div></div></footer></main>
-<button id="back-to-top" aria-label="Back to top">↑</button>
+      </div><!-- .portfolio-main -->
+    </div><!-- .portfolio-layout-wrapper -->
+
+    <!-- ============ FOOTER ============ -->
+    <footer id="site-footer">
+      <div class="footer-bar container">
+        <div class="footer-brand">
+          <span>Gaurav</span><span class="accent">Nikam</span>
+        </div>
+        <p class="footer-copy" id="footer-copy-text">© <span id="year"></span> — Built with Flask, Python &amp; a lot of coffee.</p>
+        <div id="footer-socials-list" class="footer-socials-row"></div>
+      </div>
+    </footer>
+  </main>
+
+  <button id="back-to-top" aria-label="Back to top">↑</button>
+  <!-- Admin portal link (hidden in footer bar) -->
+  <a id="admin-portal-link" href="#" style="position:fixed;bottom:1rem;left:1rem;font-size:0.7rem;color:var(--text-muted);opacity:0.25;text-decoration:none;z-index:50;" aria-label="Admin login">🔐</a>
+
   <!-- ============ ADMIN LOGIN MODAL ============ -->
   <div id="admin-login-overlay" role="dialog" aria-modal="true" aria-label="Admin Login" style="display:none;">
     <div class="admin-modal-card">
@@ -201,4 +442,8 @@
     </div>
   </div>
 
-<noscript><p class="container">Enable JavaScript to display the complete project, skills and credentials collection.</p></noscript><script src="/js/main.js?v=4.0" defer></script></body></html>
+  <noscript><div style="text-align:center;padding:2rem;font-family:sans-serif;background:#131826;color:#e7e9ee;">⚠️ This portfolio requires JavaScript to display content. Please enable JavaScript in your browser.</div></noscript>
+  <script src="/js/main.js?v=3.0"></script>
+</body>
+</html>
+
