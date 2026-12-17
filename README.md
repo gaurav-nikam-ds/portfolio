@@ -1,6 +1,8 @@
 # AI Portfolio
 
-Minimal README with local development and Vercel deployment instructions.
+**Reviewer summary:** Personal portfolio application demonstrating Flask, SQLAlchemy, editable portfolio data, project/skills APIs, static frontend, Docker and a pytest test setup. Deployment configurations are documented below; this repository does not itself verify the current public deployment.
+
+Local development and deployment documentation.
 
 **Quick Local Development**
 - **Prerequisites:** Python 3.11+, Git
@@ -10,7 +12,7 @@ Minimal README with local development and Vercel deployment instructions.
 ```bash
 # If you do not already have a remote repo, use the local folder directly:
 cd path\to\portfolio
-cd C:\Users\gaura\Downloads\portfolio\portfolio
+cd portfolio
 python -m venv venv
 # Windows
 venv\Scripts\activate
@@ -21,7 +23,7 @@ source venv/bin/activate
 - Install dependencies and run from the repository root:
 
 ```bash
-cd C:\Users\gaura\Downloads\portfolio\portfolio
+cd portfolio
 python -m venv venv
 venv\Scripts\activate
 pip install -r backend/requirements.txt
@@ -157,3 +159,6 @@ This will replace the `%%API_BASE_URL%%` placeholder in `frontend/index.html` wi
 
 ---
 Built from the original project files in `backend/`.
+
+
+[Author profile](https://github.com/gaurav-nikam-ds)
