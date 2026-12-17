@@ -4181,3 +4181,6 @@ body.has-cursor * {
 @media (prefers-reduced-motion: reduce) {
   .portfolio-sidebar .id-card { transform: none !important; }
 }
+
+/* Include profile padding in its allotted sidebar width. */
+.portfolio-sidebar .id-card, .portfolio-layout-wrapper { box-sizing: border-box; }
